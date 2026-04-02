@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SoroNeonatal">
+<meta name="theme-color" content="#5b2d8e">
+<title>Soro de Manutenção · Neonatologia</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf4ff;
+  --surface: #ffffff;
+  --surface2: #faf5ff;
+  --border: #f3e8ff;
+  --border2: #d8b4fe;
+  --navy: #5b2d8e;
+  --blue: #8b3fa8;
+  --blue-light: #c084fc;
+  --teal: #a855f7;
+  --amber: #ec4899;
+  --red: #db2777;
+  --green: #9333ea;
+  --text: #1e293b;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(91,45,142,0.08);
+  --shadow-md: 0 4px 24px rgba(91,45,142,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+  padding: 0 0 80px;
+}
+
+/* Header */
+.header {
+  background: #5b2d8e;
+  padding: 20px 24px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-icon {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+
+.header-text h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.header-text p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+}
+
+/* Main layout */
+.main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-header {
+  background: #5b2d8e;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-header .step {
+  width: 22px; height: 22px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.card-body { padding: 20px 18px; }
+
+/* Form grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+
+.field > label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrap input[type="text"],
+.input-wrap input[type="number"],
+.input-wrap input[type="date"] {
+  width: 100%;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 40px 10px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  -webkit-appearance: none;
+}
+
+.input-wrap input:focus {
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(192,132,252,0.20);
+}
+
+.input-wrap .unit {
+  position: absolute; right: 10px;
+  font-size: 11px; color: var(--muted2);
+  font-family: 'JetBrains Mono', monospace;
+  pointer-events: none;
+}
+
+/* Segmented controls */
+.seg {
+  display: flex;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.seg button {
+  flex: 1;
+  padding: 11px 8px;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.18s;
+  border-right: 1px solid var(--border);
+}
+
+.seg button:last-child { border-right: none; }
+.seg button:hover { background: rgba(139,63,168,0.05); color: var(--blue); }
+
+.seg button.active {
+  background: #8b3fa8;
+  color: #fff;
+}
+
+.seg button.active-red {
+  background: #db2777;
+  color: #fff;
+}
+
+/* NaCl toggle */
+.nacl-toggle { display: flex; gap: 10px; }
+
+.nacl-opt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.nacl-opt:hover { border-color: var(--blue-light); }
+
+.nacl-opt.active {
+  border-color: var(--blue);
+  background: rgba(139,63,168,0.06);
+}
+
+.nacl-opt .nacl-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.nacl-opt.active .nacl-name { color: var(--blue); }
+.nacl-opt .nacl-eq {
+  font-size: 11px;
+  color: var(--muted2);
+}
+
+/* Calc button */
+.calc-btn {
+  width: 100%;
+  padding: 14px;
+  background: #8b3fa8;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  transition: all 0.18s;
+  margin-top: 4px;
+}
+
+.calc-btn:hover { background: #7e22ce; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(139,63,168,0.35); }
+.calc-btn:active { transform: none; box-shadow: none; }
+
+/* Error */
+.err { font-size: 12px; color: var(--red); display: none; margin-top: 3px; }
+
+/* ── RESULTS ── */
+#results {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeUp 0.35s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Summary strip */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 540px) {
+  .summary-strip { grid-template-columns: 1fr 1fr; }
+}
+
+.sum-box {
+  background: var(--surface);
+  padding: 16px 14px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.sum-box:last-child { border-right: none; }
+
+.sum-box .sum-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 6px;
+}
+
+.sum-box .sum-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.sum-box .sum-val.accent { color: var(--blue); }
+.sum-box .sum-val.green  { color: var(--green); }
+.sum-box .sum-val.amber  { color: var(--amber); }
+.sum-box .sum-val.red    { color: var(--red); }
+
+.sum-box .sum-sub {
+  font-size: 11px;
+  color: var(--muted2);
+  margin-top: 4px;
+}
+
+/* Alert banner */
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.alert-warn { background: #fdf2f8; border: 1px solid #f5d0fe; color: #831843; }
+.alert-info { background: #faf5ff; border: 1px solid #f3e8ff; color: #6b21a8; }
+
+/* Prescription card */
+.rx-header {
+  background: #9333ea;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rx-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.rx-header .rx-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+}
+
+.rx-body { padding: 0; }
+
+.rx-section {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rx-section:last-child { border-bottom: none; }
+
+.rx-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rx-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Component rows */
+.comp-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px dashed #e8edf5;
+}
+
+.comp-row:last-child { border-bottom: none; }
+
+.comp-num {
+  width: 24px; height: 24px;
+  background: #5b2d8e;
+  color: #fff;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.comp-num.blue  { background: #8b3fa8; }
+.comp-num.teal  { background: #a855f7; }
+.comp-num.amber { background: #ec4899; }
+.comp-num.green { background: #9333ea; }
+.comp-num.pink  { background: #be185d; }
+.comp-num.blood { background: #b91c1c; }
+
+.comp-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.comp-detail { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+.comp-conc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.comp-ml {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  text-align: right;
+  white-space: nowrap;
+  min-width: 70px;
+}
+
+.comp-ml span { font-size: 11px; font-weight: 400; color: var(--muted2); }
+
+/* Total row */
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: #faf5ff;
+  border-top: 2px solid #c084fc;
+}
+
+.total-row .total-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.total-row .total-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.total-row .total-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+/* Gotejo row */
+.gotejo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: #fdf4ff;
+  border-top: 1px solid #f3e8ff;
+}
+
+.gotejo-row .g-label {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gotejo-row .g-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* Na/K condition tags */
+.cond-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  margin-left: 6px;
+}
+.cond-tag.amber { background: #fce7f3; color: #9d174d; }
+.cond-tag.teal  { background: #ede9fe; color: #6b21a8; }
+
+/* Watermark */
+.rx-watermark {
+  text-align: center;
+  padding: 12px;
+  font-size: 11px;
+  color: var(--muted2);
+  border-top: 1px solid var(--border);
+  letter-spacing: 0.3px;
+}
+
+/* Print button */
+.print-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1.5px solid var(--border2);
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.print-btn:hover { border-color: #8b3fa8; color: #8b3fa8; background: rgba(139,63,168,0.03); }
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .card:first-child, .calc-btn, .print-btn, #inputs-section { display: none !important; }
+  #results { display: flex !important; }
+  .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ── PWA install banner ── */
+#install-banner {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #5b2d8e;
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 9999;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+#install-banner.show { transform: translateY(0); }
+#install-banner .ib-text { font-size: 13px; line-height: 1.4; flex: 1; }
+#install-banner .ib-text strong { display: block; font-size: 14px; margin-bottom: 2px; }
+#install-banner .ib-actions { display: flex; gap: 8px; flex-shrink: 0; }
+#install-banner button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#btn-install { background: var(--blue-light); color: #fff; }
+#btn-dismiss { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+#toast {
+  position: fixed;
+  top: 20px; left: 50%; transform: translateX(-50%) translateY(-80px);
+  background: #5b2d8e;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+  z-index: 9999;
+  white-space: nowrap;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+/* Safe area for PWA on iOS */
+body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+.header { padding-top: calc(20px + env(safe-area-inset-top)); }
+
+</style>
+</head>
+<body>
+
+
+<!-- PWA Install Banner -->
+<div id="install-banner">
+  <div class="ib-text">
+    <strong>📱 Instalar como App</strong>
+    Acesso rápido no ecrã inicial, funciona offline
+  </div>
+  <div class="ib-actions">
+    <button id="btn-install" onclick="doInstall()">Instalar</button>
+    <button id="btn-dismiss" onclick="dismissBanner()">✕</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<div class="header">
+  <div class="header-icon">🩺</div>
+  <div class="header-text">
+    <h1>Soro de Manutenção Neonatal</h1>
+    <p>Prescrição hídrica e electrolítica · Baseado em protocolo NHD/NE</p>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- INPUT SECTION -->
+  <div id="inputs-section">
+
+    <!-- Card 1: RN -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step">1</div>
+        <h2>Dados do Recém-Nascido</h2>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+
+          <div class="field full">
+            <label>Nome / Identificação do RN (opcional)</label>
+            <div class="input-wrap">
+              <input type="text" id="rn-nome" placeholder="Ex: RN de Maria Silva" style="padding-right:12px;font-size:14px;" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Data de Nascimento</label>
+            <div class="input-wrap">
+              <input type="date" id="data-nasc" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Hora de Nascimento</label>
+            <div class="input-wrap">
+              <input type="text" id="hora-nasc" placeholder="00:00" maxlength="5" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Peso Actual (kg)</label>
+            <div class="input-wrap">
+              <input type="number" id="peso" placeholder="0.000" step="0.001" min="0.1" max="5" />
+              <span class="unit">kg</span>
+            </div>
+            <div class="err" id="peso-err">Insira peso válido (0.1–5 kg)</div>
+          </div>
+
+          <div class="field">
+            <label>Peso Nascimento (kg) <span style="font-weight:400;color:var(--muted2);">opcional</span></label>
+            <div class="input-wrap">
+              <input type="number" id="peso-nasc" placeholder="0.000" step="0.001" min="0.1" max="6" oninput="updatePerdaPeso()" />
+              <span class="unit">kg</span>
+            </div>
+            <div id="perda-peso-display" style="display:none;font-size:12px;margin-top:4px;font-weight:700;"></div>
+          </div>
+
+          <div class="field">
+            <label>Asfixia Perinatal</label>
+            <div class="seg">
+              <button class="active" id="asfixia-no" onclick="setState('asfixia', false)">Não</button>
+              <button id="asfixia-yes" onclick="setState('asfixia', true)">⚠️ Sim</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- dia de vida calculado -->
+        <div id="dv-display" style="margin-top:14px; padding:10px 14px; background:#fdf4ff; border:1px solid #f3e8ff; border-radius:8px; display:none;">
+          <span style="font-size:12px; color:#6b21a8; font-weight:700;">📅 Dia de Vida calculado: </span>
+          <span id="dv-val" style="font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:700; color:#7e22ce;"></span>
+          <span id="dv-desc" style="font-size:12px; color:#c084fc; margin-left:6px;"></span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Card 2: Soluções -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step">2</div>
+        <h2>Soluções Electrolíticas</h2>
+      </div>
+      <div class="card-body" style="display:flex; flex-direction:column; gap:18px;">
+
+        <div class="field">
+          <label>Solução de NaCl para Sódio</label>
+          <div class="nacl-toggle" id="nacl-toggle">
+            <div class="nacl-opt active" id="nacl-09" onclick="setNaCl('0.9')">
+              <div class="nacl-name">NaCl 0.9%</div>
+              <div class="nacl-eq">1 ml = 0.15 mEq Na</div>
+              <div class="nacl-eq" style="color:#94a3b8">Soro fisiológico</div>
+            </div>
+            <div class="nacl-opt" id="nacl-20" onclick="setNaCl('20')">
+              <div class="nacl-name">NaCl 20%</div>
+              <div class="nacl-eq">1 ml = 3.4 mEq Na</div>
+              <div class="nacl-eq" style="color:#94a3b8">Hipertónico</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label>Solução base (SG)</label>
+            <div class="seg" id="sg-seg">
+              <button class="active" onclick="setSG('G5')">D5%</button>
+              <button onclick="setSG('G10')">D10%</button>
+            </div>
+            <!-- D10 estratificação -->
+            <div id="d10-strat" style="display:none; margin-top:8px; background:#fdf2f8; border:1px solid #f5d0fe; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#831843;margin-bottom:8px;">Estratificação D10% com</div>
+              <div class="seg" id="d10-mix-seg">
+                <button class="active" onclick="setD10Mix('D5+D30')">D5% + D30%</button>
+                <button onclick="setD10Mix('D5+D50')">D5% + D50%</button>
+              </div>
+              <div id="d10-formula" style="margin-top:8px;font-size:11px;color:#701a75;font-family:'JetBrains Mono',monospace;line-height:1.6;"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Gluconato Ca 10%</label>
+            <div class="seg" id="ca-seg">
+              <button class="active" onclick="setCA(true)">Incluir</button>
+              <button onclick="setCA(false)">Excluir</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>KCl 10%</label>
+            <div class="seg" id="kcl-seg">
+              <button onclick="setKCL(true)">Incluir</button>
+              <button class="active" onclick="setKCL(false)">Excluir</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Card 3: Volumes/kg por electrólito -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step">3</div>
+        <h2>Doses ml/kg/dia — Personalizar (opcional)</h2>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+
+          <div class="field">
+            <label>Volume hídrico (ml/kg/dia)</label>
+            <div class="input-wrap">
+              <input type="number" id="vol-custom" placeholder="Auto" step="1" min="40" max="180" />
+              <span class="unit">ml/kg</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted2);margin-top:3px;">Deixar vazio = calculado automaticamente</div>
+          </div>
+
+          <div class="field" id="field-ca-dose">
+            <label>Ca — ml/kg/dia (Gluconato 10%)</label>
+            <div class="input-wrap">
+              <input type="number" id="ca-dose" placeholder="Auto" step="0.5" min="0" max="10" />
+              <span class="unit">ml/kg</span>
+            </div>
+          </div>
+
+          <div class="field" id="field-na-dose">
+            <label>Na — mEq/kg/dia</label>
+            <div class="input-wrap">
+              <input type="number" id="na-dose" placeholder="Auto" step="0.5" min="0" max="5" />
+              <span class="unit">mEq/kg</span>
+            </div>
+          </div>
+
+          <div class="field" id="field-k-dose">
+            <label>K — mEq/kg/dia</label>
+            <div class="input-wrap">
+              <input type="number" id="k-dose" placeholder="Auto" step="0.5" min="0" max="4" />
+              <span class="unit">mEq/kg</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Alimentação Enteral -->
+    <div class="card">
+      <div class="card-header" style="background:#9333ea;">
+        <div class="step" style="background:rgba(255,255,255,0.2);">4</div>
+        <h2>Alimentação Enteral / Leite Trófico — Desconto de Fluidos</h2>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>Volume de leite / leite trófico (ml/kg/dia)</label>
+            <div class="input-wrap">
+              <input type="number" id="leite-mlkg" placeholder="0" step="1" min="0" max="200" oninput="updateLeiteMl()" />
+              <span class="unit">ml/kg</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>— ou —  Volume total de leite (ml/dia)</label>
+            <div class="input-wrap">
+              <input type="number" id="leite-ml" placeholder="0" step="1" min="0" max="1000" oninput="updateLeiteKg()" />
+              <span class="unit">ml/dia</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Frequência das mamadas</label>
+            <div class="seg" id="freq-seg">
+              <button class="active" onclick="setFreq(8)">q3h</button>
+              <button onclick="setFreq(6)">q4h</button>
+              <button onclick="setFreq(4)">q6h</button>
+              <button onclick="setFreq(12)">q2h</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Tipo de dieta</label>
+            <div class="seg" id="tipo-seg">
+              <button class="active" onclick="setTipo('LM')">LM</button>
+              <button onclick="setTipo('LF')">L. Fórmula</button>
+              <button onclick="setTipo('LMF')">LM + F</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Preview live -->
+        <div id="leite-preview" style="display:none; background:#fdf4ff; border:1px solid #f3e8ff; border-radius:8px; padding:12px 16px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#7e22ce;margin-bottom:8px;">Pré-visualização · leite trófico se &lt; 20 ml/kg</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:#a855f7;margin-bottom:3px;">Leite / 24h</div>
+              <div id="prev-leite-total" style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#9333ea;">— ml</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:#a855f7;margin-bottom:3px;">Volume / mamada</div>
+              <div id="prev-por-mamada" style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#9333ea;">— ml</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:#a855f7;margin-bottom:3px;">Soro restante</div>
+              <div id="prev-soro-rest" style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#9333ea;">— ml</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Card 5: Medicação -->
+    <div class="card">
+      <div class="card-header" style="background:#be185d;">
+        <div class="step" style="background:rgba(255,255,255,0.2);">5</div>
+        <h2>Medicação — Volumes a Descontar (opcional)</h2>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Adicione cada medicamento com o seu volume. O total será descontado do SG base.</div>
+        <div id="med-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;" id="med-add-row">
+          <div class="field">
+            <label>Nome do medicamento</label>
+            <div class="input-wrap">
+              <input type="text" id="med-nome" placeholder="Ex: Ampicilina" style="padding-right:12px;" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Volume/24h</label>
+            <div class="input-wrap">
+              <input type="number" id="med-vol" placeholder="0" step="0.1" min="0" max="500" />
+              <span class="unit">ml</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Via</label>
+            <div class="seg" id="med-via-seg" style="min-width:100px;">
+              <button class="active" onclick="setMedVia('EV')">EV</button>
+              <button onclick="setMedVia('Oral')">Oral</button>
+            </div>
+          </div>
+        </div>
+        <button onclick="addMed()" style="background:#be185d;border:none;border-radius:8px;padding:10px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;width:fit-content;">
+          + Adicionar Medicamento
+        </button>
+        <div style="font-size:11px;color:var(--muted2);">Dica: prima Enter após o volume para adicionar rapidamente</div>
+        <div id="med-total-preview" style="display:none;background:#fdf2f8;border:1px solid #f5d0fe;border-radius:8px;padding:10px 14px;font-size:13px;color:#831843;">
+          Total medicação: <span id="med-total-val" style="font-family:'JetBrains Mono',monospace;font-weight:700;"></span> ml/24h
+          <span style="margin-left:8px;opacity:0.7;">(EV: <span id="med-ev-val">0</span> ml · Oral: <span id="med-oral-val">0</span> ml)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6: Hemoderivados -->
+    <div class="card">
+      <div class="card-header" style="background:#b91c1c;">
+        <div class="step" style="background:rgba(255,255,255,0.2);">6</div>
+        <h2>Hemoderivados (opcional)</h2>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Volume de hemoderivados será descontado do SG base nas 24h correspondentes.</div>
+        <div id="hemo-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end;">
+          <div class="field">
+            <label>Produto</label>
+            <div class="seg" id="hemo-tipo-seg">
+              <button class="active" onclick="setHemoTipo('CE')">CE</button>
+              <button onclick="setHemoTipo('PFC')">PFC</button>
+              <button onclick="setHemoTipo('Plaq')">Plaq</button>
+              <button onclick="setHemoTipo('Outro')">Outro</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Volume (ml)</label>
+            <div class="input-wrap">
+              <input type="number" id="hemo-vol" placeholder="0" step="1" min="0" max="500" />
+              <span class="unit">ml</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Duração</label>
+            <div class="seg" id="hemo-dur-seg">
+              <button class="active" onclick="setHemoDur(4)">4h</button>
+              <button onclick="setHemoDur(6)">6h</button>
+              <button onclick="setHemoDur(24)">24h</button>
+            </div>
+          </div>
+        </div>
+        <button onclick="addHemo()" style="background:#b91c1c;border:none;border-radius:8px;padding:10px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;width:fit-content;">
+          + Adicionar Hemoderivado
+        </button>
+        <div id="hemo-total-preview" style="display:none;background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:10px 14px;font-size:13px;color:#881337;">
+          Total hemoderivados: <span id="hemo-total-val" style="font-family:'JetBrains Mono',monospace;font-weight:700;"></span> ml/24h
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calcular()">⚗️ Calcular Prescrição Completa</button>
+
+  </div><!-- /inputs-section -->
+
+
+  <!-- RESULTS -->
+  <div id="results">
+
+    <!-- Summary strip -->
+    <div class="summary-strip">
+      <div class="sum-box">
+        <div class="sum-label">Dia de Vida</div>
+        <div class="sum-val accent" id="r-dv">—</div>
+        <div class="sum-sub" id="r-dv-sub">—</div>
+      </div>
+      <div class="sum-box">
+        <div class="sum-label">ml/kg/dia</div>
+        <div class="sum-val green" id="r-mlkg">—</div>
+        <div class="sum-sub" id="r-mlkg-cat">—</div>
+      </div>
+      <div class="sum-box">
+        <div class="sum-label">Volume/24h</div>
+        <div class="sum-val amber" id="r-vol">—</div>
+        <div class="sum-sub">ml/dia</div>
+      </div>
+      <div class="sum-box">
+        <div class="sum-label">Gotejo IV</div>
+        <div class="sum-val red" id="r-gotejo">—</div>
+        <div class="sum-sub">ml/hora</div>
+      </div>
+    </div>
+
+    <!-- Alerts -->
+    <div id="alert-asfixia" class="alert alert-warn" style="display:none;"></div>
+    <div id="alert-range" class="alert alert-info" style="display:none;"></div>
+    <div id="alert-leite" class="alert" style="display:none; background:#fdf4ff; border:1px solid #f3e8ff; color:#581c87;"></div>
+
+    <!-- Prescription card -->
+    <div class="card">
+      <div class="rx-header">
+        <div>
+          <h2>💊 Prescrição Completa do Soro</h2>
+          <div class="rx-sub" id="rx-sub-info">—</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:rgba(255,255,255,0.6);" id="rx-date-header">—</div>
+          <button onclick="resetForm()" style="background:rgba(255,255,255,0.15);border:none;border-radius:6px;padding:6px 10px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;">↺ Novo RN</button>
+        </div>
+      </div>
+
+      <div class="rx-body">
+
+        <!-- Componentes -->
+        <div class="rx-section">
+          <div class="rx-section-title">Componentes do Soro</div>
+          <div id="comp-list"></div>
+          <!-- D10 stratification summary box -->
+          <div id="d10-result-box" style="display:none; margin-top:14px; background:#fdf2f8; border:1.5px solid #e879f9; border-radius:8px; overflow:hidden;">
+            <div style="background:#e879f9; padding:8px 14px; display:flex; align-items:center; gap:8px;">
+              <span style="font-size:14px;">🧪</span>
+              <span style="font-family:'Syne',sans-serif; font-size:12px; font-weight:700; color:#fff; letter-spacing:0.3px;">Estratificação D10% — Como preparar</span>
+            </div>
+            <div style="padding:14px 16px;" id="d10-result-content"></div>
+          </div>
+        </div>
+
+        <!-- Leite section (shown only when leite > 0) -->
+        <div id="rx-leite-section" style="display:none; border-top:1px solid var(--border);">
+          <div style="background:#fdf4ff; padding:12px 18px; border-bottom:1px solid #f3e8ff;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7e22ce;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
+              <span id="rx-leite-title">🍼 Alimentação Enteral</span>
+              <span id="rx-leite-status-tag"></span>
+              <span style="flex:1;height:1px;background:#f3e8ff;display:inline-block;"></span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;" id="rx-leite-boxes"></div>
+          </div>
+          <div style="background:#fdf4ff; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3e8ff;">
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#581c87;">SORO APÓS DESCONTO DO LEITE</div>
+              <div style="font-size:11px;color:var(--muted);">Volume IV a infundir em 24h</div>
+            </div>
+            <div style="text-align:right;">
+              <span id="r-soro-desconto" style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:#9333ea;">— ml</span>
+              <span style="font-size:11px;color:var(--muted);margin-left:4px;">/ 24h</span>
+            </div>
+          </div>
+          <div style="background:#fdf4ff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;">🔵 Gotejo IV (após desconto)</div>
+            <div>
+              <span id="r-gotejo-desconto" style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#9333ea;">—</span>
+              <span style="font-size:12px;color:var(--muted);margin-left:4px;">ml/hora</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medicação section -->
+        <div id="rx-med-section" style="display:none; border-top:1px solid var(--border);">
+          <div style="background:#fdf2f8; padding:12px 18px; border-bottom:1px solid #f5d0fe;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9d174d;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
+              💊 Medicação — Volumes descontados
+              <span style="flex:1;height:1px;background:#f5d0fe;display:inline-block;"></span>
+            </div>
+            <div id="rx-med-rows"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed #f5d0fe;">
+              <span style="font-size:12px;color:#9d174d;font-weight:700;">Total medicação (EV desconta · Oral informativo)</span>
+              <span id="rx-med-total" style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#be185d;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hemoderivados section -->
+        <div id="rx-hemo-section" style="display:none; border-top:1px solid var(--border);">
+          <div style="background:#fff1f2; padding:12px 18px; border-bottom:1px solid #fecdd3;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#881337;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
+              🩸 Hemoderivados
+              <span style="flex:1;height:1px;background:#fecdd3;display:inline-block;"></span>
+            </div>
+            <div id="rx-hemo-rows"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed #fecdd3;">
+              <span style="font-size:12px;color:#881337;font-weight:700;">Total hemoderivados (descontado do SG)</span>
+              <span id="rx-hemo-total" style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#b91c1c;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Total -->
+        <div class="total-row">
+          <div>
+            <div class="total-label">VOLUME TOTAL</div>
+            <div style="font-size:11px;color:var(--muted);">para 24 horas</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="total-val" id="r-total-ml">— ml</span>
+            <span class="total-sub">/ 24h</span>
+          </div>
+        </div>
+
+        <!-- Gotejo -->
+        <div class="gotejo-row">
+          <div class="g-label">🔵 Gotejo / Velocidade de infusão</div>
+          <div>
+            <span class="g-val" id="r-gotejo2">—</span>
+            <span style="font-size:12px;color:var(--muted);margin-left:4px;">ml/hora</span>
+          </div>
+        </div>
+        <!-- GIR -->
+        <div id="gir-row" style="display:none;padding:10px 18px;background:#faf5ff;border-top:1px solid #e9d5ff;display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:12px;color:var(--muted);">
+            🍬 GIR (Taxa Infusão Glicose)
+            <span id="gir-status" style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;margin-left:6px;"></span>
+          </div>
+          <div>
+            <span id="r-gir" style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#8b3fa8;">—</span>
+            <span style="font-size:11px;color:var(--muted);margin-left:3px;">mg/kg/min</span>
+          </div>
+        </div>
+
+        <!-- Discriminação por electrólito -->
+        <div class="rx-section">
+          <div class="rx-section-title">Discriminação Electrolítica</div>
+          <div id="elec-detail"></div>
+        </div>
+
+        <div class="rx-watermark" id="rx-footer">
+          Calculado em — · Conferir com protocolo institucional · Ajustar conforme ionograma e balanço hídrico
+        </div>
+
+      </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+
+  </div><!-- /results -->
+
+</div><!-- /main -->
+
+<script>
+// State
+const S = {
+  asfixia: false,
+  naclConc: '0.9',
+  sg: 'G5',
+  d10Mix: 'D5+D30',
+  incluiCa: true,
+  incluiKcl: false,
+  freq: 8,
+  tipo: 'LM',
+  medVia: 'EV',
+  hemoTipo: 'CE',
+  hemoDur: 4,
+};
+
+// ── Medication list ──
+let meds = [];   // {nome, vol, via}
+let hemos = [];  // {tipo, vol, dur}
+
+function setMedVia(v) {
+  S.medVia = v;
+  const btns = document.getElementById('med-via-seg').querySelectorAll('button');
+  btns[0].className = v==='EV' ? 'active' : '';
+  btns[1].className = v==='Oral' ? 'active' : '';
+}
+
+function setHemoTipo(v) {
+  S.hemoTipo = v;
+  const btns = document.getElementById('hemo-tipo-seg').querySelectorAll('button');
+  const order = ['CE','PFC','Plaq','Outro'];
+  btns.forEach((b,i) => b.className = order[i]===v ? 'active' : '');
+}
+
+function setHemoDur(v) {
+  S.hemoDur = v;
+  const btns = document.getElementById('hemo-dur-seg').querySelectorAll('button');
+  const order = [4,6,24];
+  btns.forEach((b,i) => b.className = order[i]===v ? 'active' : '');
+}
+
+function addMed() {
+  const nome = document.getElementById('med-nome').value.trim();
+  const vol  = parseFloat(document.getElementById('med-vol').value) || 0;
+  if (!nome || vol <= 0) return;
+  meds.push({ nome, vol, via: S.medVia });
+  document.getElementById('med-nome').value = '';
+  document.getElementById('med-vol').value = '';
+  renderMedList();
+}
+
+function removeMed(i) {
+  meds.splice(i, 1);
+  renderMedList();
+}
+
+function renderMedList() {
+  const el = document.getElementById('med-list');
+  el.innerHTML = meds.map((m,i) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#fdf2f8;border:1px solid #f5d0fe;border-radius:8px;padding:10px 14px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="background:#be185d;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">${m.via}</span>
+        <span style="font-size:14px;font-weight:700;color:#831843;">${m.nome}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#be185d;">${m.vol.toFixed(1)} ml</span>
+        <button onclick="removeMed(${i})" style="background:none;border:none;color:#be185d;cursor:pointer;font-size:16px;padding:0 4px;">✕</button>
+      </div>
+    </div>`).join('');
+  // update total preview
+  const totalEV   = meds.filter(m=>m.via==='EV').reduce((s,m)=>s+m.vol,0);
+  const totalOral = meds.filter(m=>m.via==='Oral').reduce((s,m)=>s+m.vol,0);
+  const total = totalEV + totalOral;
+  const preview = document.getElementById('med-total-preview');
+  if (total > 0) {
+    preview.style.display = 'block';
+    document.getElementById('med-total-val').textContent = total.toFixed(1);
+    document.getElementById('med-ev-val').textContent   = totalEV.toFixed(1);
+    document.getElementById('med-oral-val').textContent = totalOral.toFixed(1);
+  } else {
+    preview.style.display = 'none';
+  }
+}
+
+function addHemo() {
+  const vol = parseFloat(document.getElementById('hemo-vol').value) || 0;
+  if (vol <= 0) return;
+  hemos.push({ tipo: S.hemoTipo, vol, dur: S.hemoDur });
+  document.getElementById('hemo-vol').value = '';
+  renderHemoList();
+}
+
+function removeHemo(i) {
+  hemos.splice(i, 1);
+  renderHemoList();
+}
+
+function renderHemoList() {
+  const el = document.getElementById('hemo-list');
+  const hemoColors = { CE:'#dc2626', PFC:'#db2777', Plaq:'#9333ea', Outro:'#b91c1c' };
+  el.innerHTML = hemos.map((h,i) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:10px 14px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="background:${hemoColors[h.tipo]||'#b91c1c'};color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;">${h.tipo}</span>
+        <span style="font-size:13px;color:#881337;">${h.vol} ml em ${h.dur}h · gotejo: ${(h.vol/h.dur).toFixed(1)} ml/h</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#b91c1c;">${h.vol} ml</span>
+        <button onclick="removeHemo(${i})" style="background:none;border:none;color:#b91c1c;cursor:pointer;font-size:16px;padding:0 4px;">✕</button>
+      </div>
+    </div>`).join('');
+  const total = hemos.reduce((s,h)=>s+h.vol,0);
+  const preview = document.getElementById('hemo-total-preview');
+  if (total > 0) {
+    preview.style.display = 'block';
+    document.getElementById('hemo-total-val').textContent = total.toFixed(1);
+  } else {
+    preview.style.display = 'none';
+  }
+}
+
+function updatePerdaPeso() {
+  const atual = parseFloat(document.getElementById('peso').value) || 0;
+  const nasc  = parseFloat(document.getElementById('peso-nasc').value) || 0;
+  const el = document.getElementById('perda-peso-display');
+  if (atual > 0 && nasc > 0 && nasc >= atual) {
+    const pct = +((nasc - atual) / nasc * 100).toFixed(1);
+    const color = pct > 10 ? '#db2777' : pct > 7 ? '#d97706' : '#9333ea';
+    const tag = pct > 10 ? '🔴 Perda excessiva' : pct > 7 ? '🟡 Limite (risco Na)' : '🟢 Aceitável';
+    el.style.display = 'block';
+    el.style.color = color;
+    el.innerHTML = `Perda: <strong>${pct}%</strong> (${((nasc-atual)*1000).toFixed(0)}g) — ${tag}`;
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function setFreq(v) {
+  S.freq = v;
+  const labels = { 8:'q3h', 6:'q4h', 4:'q6h', 12:'q2h' };
+  const btns = document.getElementById('freq-seg').querySelectorAll('button');
+  const order = [8,6,4,12];
+  btns.forEach((b,i) => b.className = order[i]===v ? 'active' : '');
+  updateLeitePreview();
+}
+
+function setTipo(v) {
+  S.tipo = v;
+  const btns = document.getElementById('tipo-seg').querySelectorAll('button');
+  const order = ['LM','LF','LMF'];
+  btns.forEach((b,i) => b.className = order[i]===v ? 'active' : '');
+}
+
+function getCurrentPeso() {
+  return parseFloat(document.getElementById('peso').value) || 0;
+}
+
+function updateLeiteMl() {
+  // ml/kg filled → compute total
+  const kg = getCurrentPeso();
+  const mlkg = parseFloat(document.getElementById('leite-mlkg').value) || 0;
+  if (kg > 0 && mlkg > 0) {
+    document.getElementById('leite-ml').value = +(mlkg * kg).toFixed(1);
+  } else {
+    document.getElementById('leite-ml').value = '';
+  }
+  updateLeitePreview();
+}
+
+function updateLeiteKg() {
+  // total ml filled → compute ml/kg
+  const kg = getCurrentPeso();
+  const ml = parseFloat(document.getElementById('leite-ml').value) || 0;
+  if (kg > 0 && ml > 0) {
+    document.getElementById('leite-mlkg').value = +(ml / kg).toFixed(1);
+  } else {
+    document.getElementById('leite-mlkg').value = '';
+  }
+  updateLeitePreview();
+}
+
+function updateLeitePreview() {
+  const leiteMl = parseFloat(document.getElementById('leite-ml').value) || 0;
+  const prev = document.getElementById('leite-preview');
+  if (leiteMl <= 0) { prev.style.display = 'none'; return; }
+  prev.style.display = 'block';
+  const porMamada = +(leiteMl / S.freq).toFixed(1);
+  document.getElementById('prev-leite-total').textContent = leiteMl.toFixed(1) + ' ml';
+  document.getElementById('prev-por-mamada').textContent = porMamada + ' ml';
+  // Try to estimate soro remainder if peso is filled
+  const kg = getCurrentPeso();
+  const volCustom = parseFloat(document.getElementById('vol-custom').value) || null;
+  if (kg > 0) {
+    const dv = (() => { try { const r=calcDV(document.getElementById('data-nasc').value, document.getElementById('hora-nasc').value); return r?r.dv:1; } catch(e){return 1;} })();
+    const nhd = getNHD(kg, dv, S.asfixia);
+    const mlKgDia = volCustom || nhd.val;
+    const totalVol = +(mlKgDia * kg).toFixed(1);
+    const leiteKgLive = kg > 0 ? +(leiteMl / kg).toFixed(1) : 0;
+    const eligivelLive = leiteKgLive >= 20;
+    const toDescount = eligivelLive ? leiteMl : 0;
+    const rest = +(totalVol - toDescount).toFixed(1);
+    const restEl = document.getElementById('prev-soro-rest');
+    if (!eligivelLive && leiteMl > 0) {
+      restEl.textContent = totalVol + ' ml (leite trófico)';
+      restEl.style.color = '#db2777';
+      restEl.title = 'Leite trófico (< 20 ml/kg/dia) — não desconta do soro';
+    } else {
+      restEl.textContent = (rest > 0 ? rest : 0) + ' ml';
+      restEl.style.color = rest < 0 ? '#db2777' : '#9333ea';
+      restEl.title = '';
+    }
+  } else {
+    document.getElementById('prev-soro-rest').textContent = '— ml';
+  }
+}
+
+function setState(k, v) {
+  S[k] = v;
+  if (k === 'asfixia') {
+    document.getElementById('asfixia-no').className  = v ? 'button' : 'active';
+    document.getElementById('asfixia-yes').className = v ? 'active-red' : '';
+  }
+}
+
+function setNaCl(v) {
+  S.naclConc = v;
+  document.getElementById('nacl-09').className = 'nacl-opt' + (v==='0.9' ? ' active' : '');
+  document.getElementById('nacl-20').className = 'nacl-opt' + (v==='20'  ? ' active' : '');
+}
+
+function setSG(v) {
+  S.sg = v;
+  const btns = document.getElementById('sg-seg').querySelectorAll('button');
+  btns[0].className = v==='G5'  ? 'active' : '';
+  btns[1].className = v==='G10' ? 'active' : '';
+  const d10div = document.getElementById('d10-strat');
+  d10div.style.display = v==='G10' ? 'block' : 'none';
+  updateD10Preview(null);
+}
+
+function setD10Mix(v) {
+  S.d10Mix = v;
+  const btns = document.getElementById('d10-mix-seg').querySelectorAll('button');
+  btns[0].className = v==='D5+D30' ? 'active' : '';
+  btns[1].className = v==='D5+D50' ? 'active' : '';
+  updateD10Preview(null);
+}
+
+// D10 mix formula preview (ml of D5 + ml of D30/D50 to get D10)
+// D5*x + D30*(1-x) = D10 => x = (30-10)/(30-5) = 20/25 = 0.8 => 80% D5, 20% D30
+// D5*x + D50*(1-x) = D10 => x = (50-10)/(50-5) = 40/45 = 0.889 => 88.9% D5, 11.1% D50
+function calcD10Mix(totalMl, mixType) {
+  if (mixType === 'D5+D30') {
+    const fracD5 = 20/25;   // 0.80
+    const fracD30 = 5/25;   // 0.20
+    return {
+      a: { name:'D5%',  ml: +(totalMl * fracD5).toFixed(1) },
+      b: { name:'D30%', ml: +(totalMl * fracD30).toFixed(1) },
+      check: +(totalMl * fracD5 * 5/100 + totalMl * fracD30 * 30/100).toFixed(1),
+      totalG: +(totalMl * 10/100).toFixed(1)
+    };
+  } else {
+    const fracD5 = 40/45;
+    const fracD50 = 5/45;
+    return {
+      a: { name:'D5%',  ml: +(totalMl * fracD5).toFixed(1) },
+      b: { name:'D50%', ml: +(totalMl * fracD50).toFixed(1) },
+      check: +(totalMl * fracD5 * 5/100 + totalMl * fracD50 * 50/100).toFixed(1),
+      totalG: +(totalMl * 10/100).toFixed(1)
+    };
+  }
+}
+
+function updateD10Preview(sgMl) {
+  if (S.sg !== 'G10') return;
+  const formula = document.getElementById('d10-formula');
+  const ml = sgMl || parseFloat(document.getElementById('vol-custom').value) || 0;
+  if (ml <= 0) {
+    formula.innerHTML = 'Calcule para ver estratificação detalhada';
+    return;
+  }
+  const mix = calcD10Mix(ml, S.d10Mix);
+  formula.innerHTML =
+    `Para ${ml} ml de D10%:<br>` +
+    `<strong>${mix.a.ml} ml ${mix.a.name}</strong> + <strong>${mix.b.ml} ml ${mix.b.name}</strong><br>` +
+    `→ Glicose total: ${mix.totalG} g (${mix.check} g/dL × ${ml} ml)`;
+}
+
+function setCA(v) {
+  S.incluiCa = v;
+  const btns = document.getElementById('ca-seg').querySelectorAll('button');
+  btns[0].className = v ? 'active' : '';
+  btns[1].className = v ? '' : 'active';
+}
+
+function setKCL(v) {
+  S.incluiKcl = v;
+  const btns = document.getElementById('kcl-seg').querySelectorAll('button');
+  btns[0].className = v ? 'active' : '';
+  btns[1].className = v ? '' : 'active';
+}
+
+// ── Date / DV logic ──
+function calcDV(dataNasc, horaNasc) {
+  const now = new Date();
+  let birth;
+  if (dataNasc) {
+    const [y,m,d] = dataNasc.split('-').map(Number);
+    let hh = 0, mm = 0;
+    if (horaNasc && /^\d{1,2}:\d{2}$/.test(horaNasc)) {
+      [hh,mm] = horaNasc.split(':').map(Number);
+    }
+    birth = new Date(y, m-1, d, hh, mm, 0);
+  }
+  if (!birth || isNaN(birth)) return null;
+  if (birth > now) return null; // future date
+  const diffMs = now - birth;
+  const diffH  = diffMs / 3600000;
+  // Clinical DV: D1 = day of birth (0-23h), D2 = next calendar day, etc.
+  const birthMidnight = new Date(birth.getFullYear(), birth.getMonth(), birth.getDate());
+  const nowMidnight   = new Date(now.getFullYear(),   now.getMonth(),   now.getDate());
+  const calDays = Math.round((nowMidnight - birthMidnight) / 86400000);
+  const dv = calDays + 1;
+  return { dv: Math.max(1, dv), horas: Math.floor(diffH) };
+}
+
+// Listen date/time changes to show DV
+['data-nasc','hora-nasc'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    const dn = document.getElementById('data-nasc').value;
+    const hn = document.getElementById('hora-nasc').value;
+    const r = calcDV(dn, hn);
+    const el = document.getElementById('dv-display');
+    if (r) {
+      el.style.display = 'block';
+      document.getElementById('dv-val').textContent = r.dv + 'º DV';
+      document.getElementById('dv-desc').textContent = '(' + r.horas + 'h de vida)';
+    } else {
+      el.style.display = 'none';
+    }
+  });
+});
+
+// Format hora input
+document.getElementById('hora-nasc').addEventListener('input', function() {
+  let v = this.value.replace(/\D/g,'');
+  if (v.length > 2) v = v.slice(0,2) + ':' + v.slice(2,4);
+  this.value = v;
+  // Validate HH:MM range
+  if (/^\d{2}:\d{2}$/.test(v)) {
+    const [hh,mm] = v.split(':').map(Number);
+    if (hh > 23 || mm > 59) {
+      this.style.borderColor = '#db2777';
+    } else {
+      this.style.borderColor = '';
+    }
+  }
+});
+
+// ── CATEGORIES ──
+function getCat(pesoKg) {
+  const g = pesoKg * 1000;
+  if (g < 1000) return { label: '< 1000g (ELBW)', d1: 90 };
+  if (g < 1500) return { label: '1000–1499g (VLBW)', d1: 80 };
+  return { label: '≥ 1500g', d1: 70 };
+}
+
+function getNHD(pesoKg, dv, isAsfixia) {
+  if (isAsfixia) {
+    // D1: 60; progressão +10 ml/kg/dia a partir D2, máx 150
+    const val = Math.min(60 + (dv - 1) * 10, 150);
+    const next = Math.min(val + 10, 150);
+    const note = dv === 1
+      ? 'Asfixia D1: iniciar com 60 ml/kg/dia. Avançar +10 ml/kg/dia conforme tolerância e balanço.'
+      : val < 150
+        ? `Asfixia ${dv}º DV: ${val} ml/kg/dia. Próximo avanço previsto: ${next} ml/kg/dia (se tolerado).`
+        : `Asfixia ${dv}º DV: volume máximo atingido (150 ml/kg/dia).`;
+    return { val, min: val, max: val, note, isAsfixia: true };
+  }
+  const cat = getCat(pesoKg);
+  if (dv === 1) return { val: cat.d1, min: cat.d1, max: cat.d1, note: null };
+  const step = dv - 1;
+  const min = Math.min(cat.d1 + step * 10, 150);
+  const max = Math.min(cat.d1 + step * 20, 150);
+  return {
+    val: min, min, max,
+    note: `Aumentar gradualmente até ${max} ml/kg/dia conforme balanço hídrico e clínica.`
+  };
+}
+
+function getElecDoses(dv, peso) {
+  // Ca ml/kg/d de Gluconato Ca 10%
+  const ca = { minMlKg: dv===1?3:2, maxMlKg: dv===1?4:3, active: true };
+  // Na mEq/kg/d
+  let na = { minMeq: 0, maxMeq: 0, active: false, cond: '' };
+  if (dv>=2) {
+    na.active = true;
+    na.cond = 'Perda de peso > 7%';
+    if (dv===2) { na.minMeq=1; na.maxMeq=1; }
+    else if (dv===3) { na.minMeq=1; na.maxMeq=2; }
+    else { na.minMeq=2; na.maxMeq=3; }
+  }
+  // K mEq/kg/d
+  let k = { minMeq: 0, maxMeq: 0, active: false, cond: '' };
+  if (dv>=3) {
+    k.active = true;
+    k.cond = 'Diurese ≥ 1 ml/kg/h';
+    k.minMeq = dv===3 ? 1 : 2;
+    k.maxMeq = dv===3 ? 1 : 2;
+  }
+  return { ca, na, k };
+}
+
+// ── MAIN CALC ──
+function calcular() {
+  const pesoInput = parseFloat(document.getElementById('peso').value);
+  if (!pesoInput || pesoInput<0.1 || pesoInput>5) {
+    document.getElementById('peso-err').style.display='block';
+    document.getElementById('results').style.display='none';
+    return;
+  }
+  document.getElementById('peso-err').style.display='none';
+
+  const dataNasc = document.getElementById('data-nasc').value;
+  const horaNasc = document.getElementById('hora-nasc').value;
+  const dvResult = calcDV(dataNasc, horaNasc);
+  const dv = dvResult ? dvResult.dv : 1;
+  const dvLabel = dvResult ? `${dv}º DV (${dvResult.horas}h)` : '1º DV (estimado)';
+
+  // Custom overrides
+  const volCustom = parseFloat(document.getElementById('vol-custom').value) || null;
+  const caDoseCustom = parseFloat(document.getElementById('ca-dose').value) || null;
+  const naDoseCustom = parseFloat(document.getElementById('na-dose').value) || null;
+  const kDoseCustom  = parseFloat(document.getElementById('k-dose').value)  || null;
+
+  const cat = getCat(pesoInput);
+  const nhd = getNHD(pesoInput, dv, S.asfixia);
+  const elec = getElecDoses(dv, pesoInput);
+
+  const mlKgDia = volCustom || nhd.val;
+  const totalVolDia = +(mlKgDia * pesoInput).toFixed(1);
+  const gotejo = +(totalVolDia / 24).toFixed(2);
+
+  // GIR = (ml/h × dextrose% × 10) / (weight_kg × 60)  → mg/kg/min
+  const sgPct = S.sg === 'G10' ? 10 : 5;
+  // GIR uses only the glucose vehicle (SG), not electrolytes volume
+  // We'll compute after sgMl is known — placeholder here, update below
+
+  // Electrolyte volumes
+  const caMlKg = caDoseCustom || ((elec.ca.minMlKg + elec.ca.maxMlKg) / 2);
+  const caMlTotal = S.incluiCa ? +(caMlKg * pesoInput).toFixed(2) : 0;
+
+  let naConc = S.naclConc === '20' ? 3.4 : 0.15;
+  let naMlTotal = 0, naMeqTotal = 0;
+  if (elec.na.active && dv >= 2) {
+    const naMeqKg = naDoseCustom || ((elec.na.minMeq + elec.na.maxMeq) / 2);
+    naMeqTotal = +(naMeqKg * pesoInput).toFixed(2);
+    naMlTotal = +(naMeqTotal / naConc).toFixed(2);
+  }
+
+  let kMlTotal = 0, kMeqTotal = 0;
+  if (S.incluiKcl && elec.k.active) {
+    const kMeqKg = kDoseCustom || ((elec.k.minMeq + elec.k.maxMeq) / 2);
+    kMeqTotal = +(kMeqKg * pesoInput).toFixed(2);
+    kMlTotal  = +(kMeqTotal / 1.34).toFixed(2);
+  }
+
+  const additivesTotal = +(caMlTotal + naMlTotal + kMlTotal).toFixed(2);
+
+  // Ensure leite-ml is always in sync with leite-mlkg
+  const _leitemlkg = parseFloat(document.getElementById('leite-mlkg').value) || 0;
+  const _leitemlRaw = parseFloat(document.getElementById('leite-ml').value) || 0;
+  // If mlkg is filled but ml is empty, compute it now
+  if (_leitemlkg > 0 && _leitemlRaw === 0) {
+    const computed = +(_leitemlkg * pesoInput).toFixed(1);
+    document.getElementById('leite-ml').value = computed;
+  }
+  const leiteMlDia = parseFloat(document.getElementById('leite-ml').value) || 0;
+  const leiteKgDia = leiteMlDia > 0 ? +(leiteMlDia / pesoInput).toFixed(1) : 0;
+  const porMamada  = leiteMlDia > 0 ? +(leiteMlDia / S.freq).toFixed(1) : 0;
+
+  // Leite só desconta se >= 20 ml/kg/dia
+  const LEITE_THRESHOLD_MLKG = 20;
+  const leiteEligivel = leiteKgDia >= LEITE_THRESHOLD_MLKG;
+  const leiteParcialMsg = leiteMlDia > 0 && !leiteEligivel
+    ? `Leite trófico (${leiteKgDia} ml/kg/dia < ${LEITE_THRESHOLD_MLKG} ml/kg) — apenas estimulação enteral mínima, não desconta do soro IV.`
+    : null;
+
+  // Volume IV a infundir = total − electrólitos − leite (se elegível)
+  const leiteADescontar = leiteEligivel ? leiteMlDia : 0;
+  const soroAposLeite   = +(Math.max(0, totalVolDia - leiteADescontar)).toFixed(1);
+  const gotejoAposLeite = +(soroAposLeite / 24).toFixed(2);
+  const leiteExcede     = leiteEligivel && leiteMlDia > totalVolDia;
+
+  // Medication totals
+  const medTotalEV   = meds.filter(m=>m.via==='EV').reduce((s,m)=>s+m.vol,0);
+  const medTotalOral = meds.filter(m=>m.via==='Oral').reduce((s,m)=>s+m.vol,0);
+  const medTotal     = +(medTotalEV + medTotalOral).toFixed(2);
+
+  // Haemoderivate totals
+  const hemoTotal = +(hemos.reduce((s,h)=>s+h.vol,0)).toFixed(2);
+
+  // SG base = soro IV após desconto do leite − electrólitos − meds(EV) − hemoderivados
+  // Oral meds: informativo only (not IV, so do not deduct from IV SG)
+  const sgMl = +(Math.max(0, soroAposLeite - additivesTotal - medTotalEV - hemoTotal)).toFixed(2);
+
+  // ── Render — Summary first ──
+  document.getElementById('r-dv').textContent     = dv + 'º DV';
+  document.getElementById('r-dv-sub').textContent = dvResult ? dvResult.horas+'h de vida' : 'Sem data';
+  document.getElementById('r-mlkg').textContent   = mlKgDia;
+  document.getElementById('r-mlkg-cat').textContent = cat.label;
+  document.getElementById('r-vol').textContent    = totalVolDia + ' ml';
+  document.getElementById('r-gotejo').textContent = gotejo + ' ml/h';
+  document.getElementById('r-gotejo2').textContent = gotejo;
+
+  // Update RN name in prescription header
+  const rnNome = document.getElementById('rn-nome').value.trim();
+  document.getElementById('rx-sub-info').textContent =
+    (rnNome ? rnNome + ' · ' : '') + `Peso: ${pesoInput.toFixed(3)} kg · ${cat.label} · ${mlKgDia} ml/kg/dia`;
+  document.getElementById('r-total-ml').textContent = totalVolDia + ' ml';
+
+  // rx-sub-info set above with RN name
+  const now = new Date();
+  document.getElementById('rx-date-header').textContent =
+    now.toLocaleDateString('pt-PT') + ' ' + now.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('rx-footer').textContent =
+    `Calculado em ${now.toLocaleString('pt-PT')} · Conferir com protocolo institucional · Ajustar conforme ionograma e balanço hídrico`;
+
+  // Alerts
+  // Asfixia alert — dynamic with progression
+  const alertAsfixia = document.getElementById('alert-asfixia');
+  if (S.asfixia) {
+    alertAsfixia.style.display = 'flex';
+    const nextVal = Math.min(nhd.val + 10, 150);
+    const progressBar = Array.from({length: 10}, (_,i) => {
+      const v = 60 + i*10;
+      const active = v <= nhd.val;
+      const current = v === nhd.val;
+      return `<div style="flex:1;height:6px;border-radius:3px;background:${current?'#e879f9':active?'#fcd34d':'rgba(255,255,255,0.2)'}"></div>`;
+    }).join('');
+    alertAsfixia.innerHTML = `
+      <div style="width:100%">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span>⚠️</span>
+          <strong>Asfixia Perinatal — Progressão Hídrica</strong>
+        </div>
+        <div style="display:flex;gap:3px;margin-bottom:8px;">${progressBar}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:8px;text-align:center;">
+            <div style="font-size:10px;opacity:0.7;margin-bottom:2px;">Volume actual</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;">${nhd.val} ml/kg</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:8px;text-align:center;">
+            <div style="font-size:10px;opacity:0.7;margin-bottom:2px;">Próximo avanço</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;">${nhd.val < 150 ? nextVal + ' ml/kg' : 'Máximo'}</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:8px;text-align:center;">
+            <div style="font-size:10px;opacity:0.7;margin-bottom:2px;">Progressão</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;">+10 ml/kg/d</div>
+          </div>
+        </div>
+        <div style="font-size:12px;opacity:0.85;">${nhd.note}</div>
+      </div>`;
+  } else {
+    alertAsfixia.style.display = 'none';
+  }
+
+  const alertRange = document.getElementById('alert-range');
+  if (nhd.note && !S.asfixia && !volCustom) {
+    alertRange.style.display = 'flex';
+    alertRange.innerHTML = `📈 <div>${nhd.note} Volume máximo possível: <strong>${+(nhd.max*pesoInput).toFixed(1)} ml/dia</strong> (${+(nhd.max*pesoInput/24).toFixed(2)} ml/h)</div>`;
+  } else {
+    alertRange.style.display = 'none';
+  }
+
+  // Milk alert
+  const alertLeite = document.getElementById('alert-leite');
+  if (leiteMlDia > 0) {
+    alertLeite.style.display = 'flex';
+    if (leiteExcede) {
+      alertLeite.style.background = '#fdf2f8';
+      alertLeite.style.borderColor = '#f5d0fe';
+      alertLeite.style.color = '#831843';
+      alertLeite.innerHTML = `⚠️ <div><strong>Atenção:</strong> Volume de leite (${leiteMlDia} ml) <strong>excede</strong> o volume hídrico total (${totalVolDia} ml). Rever NHD ou dieta. Soro IV suspenso.</div>`;
+    } else if (leiteParcialMsg) {
+      // Below threshold — informative only
+      alertLeite.style.background = '#fdf4ff';
+      alertLeite.style.borderColor = '#f3e8ff';
+      alertLeite.style.color = '#581c87';
+      alertLeite.innerHTML = `🍼 <div><strong>Leite Trófico:</strong> ${leiteMlDia} ml/dia (${leiteKgDia} ml/kg/dia) · ${porMamada} ml/mamada · Tipo: <strong>${S.tipo}</strong>.<br><span style="opacity:0.75;">ℹ️ ${leiteParcialMsg}</span></div>`;
+    } else {
+      alertLeite.style.background = '#fdf4ff';
+      alertLeite.style.borderColor = '#f3e8ff';
+      alertLeite.style.color = '#581c87';
+      alertLeite.innerHTML = `🍼 <div>Leite: <strong>${leiteMlDia} ml/dia</strong> (${leiteKgDia} ml/kg) · ${S.freq}x/dia · ${porMamada} ml/mamada · Tipo: <strong>${S.tipo}</strong>.<br>✅ Elegível para desconto (≥ 20 ml/kg) — Soro IV ajustado para <strong>${soroAposLeite} ml/dia</strong>.</div>`;
+    }
+  } else {
+    alertLeite.style.display = 'none';
+  }
+
+  // Milk rx section
+  const rxLeite = document.getElementById('rx-leite-section');
+  if (leiteMlDia > 0) {
+    rxLeite.style.display = 'block';
+    // Update title spans safely — never set innerHTML on a parent that contains other elements
+    const titleEl = document.getElementById('rx-leite-title');
+    const statusEl = document.getElementById('rx-leite-status-tag');
+    if (titleEl) titleEl.textContent = leiteEligivel ? '🍼 Alimentação Enteral' : '🍼 Leite Trófico';
+    if (statusEl) statusEl.innerHTML = leiteEligivel
+      ? `<span style="background:#f3e8ff;color:#581c87;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-left:4px;">✅ DESCONTA</span>`
+      : `<span style="background:#fdf4ff;color:#701a75;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-left:4px;">🥛 TRÓFICO</span>`;
+
+    // Safe: rx-leite-boxes is a sibling, not a child of the element we modified above
+    const boxes = document.getElementById('rx-leite-boxes');
+    if (boxes) {
+      const leiteItems = [
+        { l: 'Tipo', v: S.tipo },
+        { l: 'Volume / 24h', v: leiteMlDia.toFixed(1) + ' ml' },
+        { l: 'ml/kg/dia', v: leiteKgDia + ' ml/kg' + (leiteEligivel ? '' : ' ⚠️') },
+        { l: 'Por mamada ×' + S.freq, v: porMamada + ' ml' },
+      ];
+      boxes.innerHTML = leiteItems.map(item => `
+        <div style="text-align:center;background:rgba(255,255,255,0.7);border-radius:6px;padding:8px;">
+          <div style="font-size:10px;color:#a855f7;margin-bottom:3px;">${item.l}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#9333ea;">${item.v}</div>
+        </div>`).join('');
+    }
+    document.getElementById('r-soro-desconto').textContent = leiteEligivel ? soroAposLeite + ' ml' : totalVolDia + ' ml (trófico)';
+    document.getElementById('r-gotejo-desconto').textContent = leiteEligivel ? gotejoAposLeite : gotejo;
+    // Override summary gotejo only if milk is eligible
+    if (leiteEligivel) {
+      document.getElementById('r-gotejo').textContent  = gotejoAposLeite + ' ml/h';
+      document.getElementById('r-gotejo2').textContent = gotejoAposLeite;
+    }
+  } else {
+    rxLeite.style.display = 'none';
+  }
+
+    // ── Med section render ──
+  const rxMed = document.getElementById('rx-med-section');
+  if (meds.length > 0) {
+    rxMed.style.display = 'block';
+    const hemoColors2 = { CE:'#dc2626', PFC:'#db2777', Plaq:'#9333ea', Outro:'#b91c1c' };
+    document.getElementById('rx-med-rows').innerHTML = meds.map(m => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #f5d0fe;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="background:${m.via==='EV'?'#be185d':'#a855f7'};color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;">${m.via}</span>
+          <span style="font-size:13px;font-weight:700;color:#831843;">${m.nome}</span>
+          ${m.via==='Oral'?'<span style="font-size:10px;color:#9d174d;background:#fce7f3;padding:1px 5px;border-radius:3px;">não desconta IV</span>':''}
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#be185d;">${m.vol.toFixed(1)} ml</span>
+      </div>`).join('');
+    document.getElementById('rx-med-total').textContent =
+      `EV: ${medTotalEV.toFixed(1)} ml · Oral: ${medTotalOral.toFixed(1)} ml`;
+  } else {
+    rxMed.style.display = 'none';
+  }
+
+  // ── Hemo section render ──
+  const rxHemo = document.getElementById('rx-hemo-section');
+  if (hemos.length > 0) {
+    rxHemo.style.display = 'block';
+    const hemoColors3 = { CE:'#dc2626', PFC:'#db2777', Plaq:'#9333ea', Outro:'#b91c1c' };
+    document.getElementById('rx-hemo-rows').innerHTML = hemos.map(h => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #fecdd3;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="background:${hemoColors3[h.tipo]||'#b91c1c'};color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;">${h.tipo}</span>
+          <span style="font-size:13px;color:#881337;">${h.vol} ml em ${h.dur}h</span>
+          <span style="font-size:11px;color:#b91c1c;font-family:'JetBrains Mono',monospace;">→ ${(h.vol/h.dur).toFixed(1)} ml/h</span>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#b91c1c;">${h.vol} ml</span>
+      </div>`).join('');
+    document.getElementById('rx-hemo-total').textContent = hemoTotal.toFixed(1) + ' ml/24h';
+  } else {
+    rxHemo.style.display = 'none';
+  }
+
+  // Component list
+  const compList = document.getElementById('comp-list');
+  compList.innerHTML = '';
+
+  let num = 1;
+  const colors = ['blue','teal','amber','green','blue'];
+
+  function addComp(color, name, detail, conc, mlTotal) {
+    const row = document.createElement('div');
+    row.className = 'comp-row';
+    row.innerHTML = `
+      <div class="comp-num ${color}">${num++}</div>
+      <div>
+        <div class="comp-name">${name}</div>
+        <div class="comp-detail">${detail}</div>
+      </div>
+      <div class="comp-conc">${conc}</div>
+      <div class="comp-ml">${mlTotal > 0 ? mlTotal.toFixed(2) : '0.00'} <span>ml</span></div>`;
+    compList.appendChild(row);
+  }
+
+  // Info-only row (oral meds — no IV number, greyed out)
+  function addCompInfo(label, detail) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:7px 0 7px 0;border-bottom:1px dashed #f5d0fe;opacity:0.7;';
+    row.innerHTML = `
+      <div style="width:24px;height:24px;background:#fce7f3;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;">💊</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#9d174d;">${label}</div>
+        <div style="font-size:11px;color:#be185d;">${detail}</div>
+      </div>
+      <div style="font-size:11px;color:#be185d;font-style:italic;">oral</div>`;
+    compList.appendChild(row);
+  }
+
+  // Sub-component row (indented, for D10 breakdown)
+  function addCompSub(label, detail, mlTotal) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:10px;padding:6px 0 6px 36px;border-bottom:1px dashed #e8edf5;background:#fdf2f8;';
+    row.innerHTML = `
+      <div style="width:18px;height:18px;background:#f5d0fe;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#701a75;flex-shrink:0;">↳</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#701a75;">${label}</div>
+        <div style="font-size:11px;color:#831843;">${detail}</div>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#831843;"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#831843;min-width:70px;text-align:right;">${mlTotal > 0 ? mlTotal.toFixed(1) : '0.0'} <span style="font-size:10px;font-weight:400;color:#9d174d;">ml</span></div>`;
+    compList.appendChild(row);
+  }
+
+  // 1. SG — with D10 stratification if applicable
+  const sgVolFinal = sgMl > 0 ? sgMl : 0;
+  if (S.sg === 'G10' && sgVolFinal > 0) {
+    const mix = calcD10Mix(sgVolFinal, S.d10Mix);
+    const mixName = S.d10Mix === 'D5+D30' ? 'D5% + D30%' : 'D5% + D50%';
+    // Show D10 as main, then sub-components
+    addComp('blue',
+      'Soro Glicosado D10%',
+      `Solução base · Estratificado em ${mixName}`,
+      'D10%',
+      sgVolFinal);
+    addCompSub('D5%',
+      `${mix.a.ml} ml de D5%`,
+      mix.a.ml);
+    addCompSub(S.d10Mix==='D5+D30'?'D30%':'D50%',
+      `${mix.b.ml} ml de ${mix.b.name} · Glicose total: ${mix.totalG} g`,
+      mix.b.ml);
+    // update the live preview too
+    updateD10Preview(sgVolFinal);
+  } else {
+    addComp('blue',
+      'Soro Glicosado D5%',
+      'Solução base / veículo',
+      'D5%',
+      sgVolFinal);
+  }
+
+  // 5. Medicação EV (as numbered components)
+  meds.filter(m=>m.via==='EV').forEach(m => {
+    addComp('pink', m.nome + ' (EV)', `${m.vol.toFixed(1)} ml/24h · Medicação endovenosa`, 'EV', m.vol);
+  });
+  meds.filter(m=>m.via==='Oral').forEach(m => {
+    addCompInfo('💊 ' + m.nome + ' (Oral)', `${m.vol.toFixed(1)} ml/24h · Via oral — não desconta do soro IV`);
+  });
+
+  // 6. Hemoderivados (as numbered components)
+  hemos.forEach(h => {
+    addComp('blood', `${h.tipo}`, `${h.vol} ml em ${h.dur}h · Gotejo: ${(h.vol/h.dur).toFixed(1)} ml/h`, h.tipo, h.vol);
+  });
+
+  // D10 result box
+  const d10Box = document.getElementById('d10-result-box');
+  const d10Content = document.getElementById('d10-result-content');
+  if (S.sg === 'G10' && sgVolFinal > 0) {
+    d10Box.style.display = 'block';
+    const mix = calcD10Mix(sgVolFinal, S.d10Mix);
+    const otherConc = S.d10Mix === 'D5+D30' ? 30 : 50;
+    const otherName = S.d10Mix === 'D5+D30' ? 'D30%' : 'D50%';
+    // Verification: (mlA*5 + mlB*otherConc) / totalMl should = 10
+    const verif = +((mix.a.ml * 5 + mix.b.ml * otherConc) / sgVolFinal).toFixed(2);
+    d10Content.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div style="background:#fff;border:1px solid #f5d0fe;border-radius:8px;padding:12px;text-align:center;">
+          <div style="font-size:10px;color:#831843;font-weight:700;margin-bottom:4px;">D5%</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:#db2777;">${mix.a.ml} <span style="font-size:13px;">ml</span></div>
+          <div style="font-size:11px;color:#9d174d;">Frac: ${S.d10Mix==='D5+D30'?'80':'88.9'}%</div>
+        </div>
+        <div style="background:#fff;border:1px solid #f5d0fe;border-radius:8px;padding:12px;text-align:center;">
+          <div style="font-size:10px;color:#831843;font-weight:700;margin-bottom:4px;">${otherName}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:#db2777;">${mix.b.ml} <span style="font-size:13px;">ml</span></div>
+          <div style="font-size:11px;color:#9d174d;">Frac: ${S.d10Mix==='D5+D30'?'20':'11.1'}%</div>
+        </div>
+      </div>
+      <div style="background:#fdf2f8;border-radius:6px;padding:10px 12px;font-size:12px;color:#701a75;line-height:1.6;">
+        <strong>Fórmula:</strong> Para obter <strong>${sgVolFinal} ml de D10%</strong><br>
+        → ${mix.a.ml} ml D5% + ${mix.b.ml} ml ${otherName}<br>
+        <span style="color:#831843;">✓ Verificação: (${mix.a.ml}×5 + ${mix.b.ml}×${otherConc}) ÷ ${sgVolFinal} = <strong>${verif}%</strong> de glicose</span><br>
+        → Glicose total no soro base: <strong>${mix.totalG} g</strong>
+      </div>`;
+  } else {
+    d10Box.style.display = 'none';
+  }
+
+// ── GIR (Glucose Infusion Rate) ──
+  const girRow = document.getElementById('gir-row');
+  const girEl  = document.getElementById('r-gir');
+  const girStat= document.getElementById('gir-status');
+  if (pesoInput > 0 && sgVolFinal > 0) {
+    // GIR uses only the SG volume going IV (after all deductions)
+    const sgMlh = sgVolFinal / 24; // ml/h of glucose solution
+    const gir = +((sgMlh * sgPct * 10) / (pesoInput * 60)).toFixed(2);
+    girEl.textContent = gir;
+    girRow.style.display = 'flex';
+    if (gir < 4) {
+      girStat.textContent = '⚠️ Baixo';
+      girStat.style.background = '#fef9c3'; girStat.style.color = '#713f12';
+    } else if (gir <= 8) {
+      girStat.textContent = '✅ Normal';
+      girStat.style.background = '#f3e8ff'; girStat.style.color = '#581c87';
+    } else if (gir <= 12) {
+      girStat.textContent = '🟡 Elevado';
+      girStat.style.background = '#fce7f3'; girStat.style.color = '#9d174d';
+    } else {
+      girStat.textContent = '🔴 Muito elevado';
+      girStat.style.background = '#fff1f2'; girStat.style.color = '#881337';
+    }
+  } else {
+    girRow.style.display = 'none';
+  }
+
+
+  // 2. Ca
+  if (S.incluiCa) {
+    addComp('teal',
+      'Gluconato de Cálcio 10%',
+      `${caMlKg.toFixed(1)} ml/kg/d · 1ml = 45 mEq = 9.3 mg Ca elementar`,
+      '10%',
+      caMlTotal);
+  }
+
+  // 3. Na (NaCl)
+  if (elec.na.active && naMlTotal > 0) {
+    const naLabel = S.naclConc === '20' ? 'NaCl 20%' : 'NaCl 0.9% (SF)';
+    const naEq    = S.naclConc === '20' ? '1ml = 3.4 mEq Na' : '1ml = 0.15 mEq Na';
+    addComp('amber',
+      naLabel,
+      `${naMeqTotal} mEq Na · ${naEq} · Cond: ${elec.na.cond}`,
+      S.naclConc === '20' ? '20%' : '0.9%',
+      naMlTotal);
+  }
+
+  // 4. K
+  if (S.incluiKcl && kMlTotal > 0) {
+    addComp('green',
+      'KCl 10%',
+      `${kMeqTotal} mEq K · 1ml = 1.34 mEq · Cond: ${elec.k.cond}`,
+      '10%',
+      kMlTotal);
+  }
+
+  // Electrolyte detail table
+  const elecDetail = document.getElementById('elec-detail');
+  elecDetail.innerHTML = '';
+
+  function elecRow(em, dose, total, cond, condColor, condLabel) {
+    const tr = document.createElement('div');
+    tr.style.cssText = 'display:grid;grid-template-columns:80px 1fr 1fr 1fr;gap:8px;align-items:center;padding:10px 0;border-bottom:1px dashed #e8edf5;';
+    tr.innerHTML = `
+      <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--navy)">${em}</div>
+      <div style="font-size:12px;color:var(--muted)">${dose}</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--text)">${total}</div>
+      <div style="font-size:11px;"><span class="cond-tag ${condColor}">${condLabel}</span><div style="color:var(--muted2);font-size:11px;margin-top:2px;">${cond}</div></div>`;
+    elecDetail.appendChild(tr);
+  }
+
+  // header
+  const hdr = document.createElement('div');
+  hdr.style.cssText = 'display:grid;grid-template-columns:80px 1fr 1fr 1fr;gap:8px;padding:0 0 8px;border-bottom:2px solid var(--border);';
+  hdr.innerHTML = `
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--muted2)">Eletrólito</div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--muted2)">Dose/kg/d</div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--muted2)">Total (24h)</div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--muted2)">Condição</div>`;
+  elecDetail.prepend(hdr);
+
+  // Ca
+  if (S.incluiCa) {
+    elecRow('Ca²⁺',
+      `${caMlKg.toFixed(1)} ml/kg/d`,
+      `${caMlTotal} ml Gluc.Ca 10%`,
+      'Todos DV', 'teal', 'Rotina');
+  }
+
+  // Na
+  if (elec.na.active) {
+    const naU = S.naclConc==='20' ? 'NaCl 20%' : 'SF 0.9%';
+    elecRow('Na⁺',
+      `${naDoseCustom || elec.na.minMeq}–${elec.na.maxMeq} mEq/kg`,
+      `${naMeqTotal} mEq → ${naMlTotal} ml ${naU}`,
+      elec.na.cond, 'amber', `≥${dv}º DV`);
+  } else {
+    elecRow('Na⁺', '—', 'Não iniciar', 'Apenas a partir 2º DV', 'amber', '1º DV');
+  }
+
+  // K
+  if (elec.k.active) {
+    elecRow('K⁺',
+      `${kDoseCustom || elec.k.minMeq} mEq/kg/d`,
+      `${kMeqTotal} mEq → ${kMlTotal} ml KCl 10%`,
+      elec.k.cond, 'teal', `≥${dv}º DV`);
+  } else {
+    elecRow('K⁺', '—', 'Não iniciar', 'Apenas a partir 3º DV', 'teal', dv<3?`${dv}º DV`:'—');
+  }
+
+  // Show results
+  const res = document.getElementById('results');
+  res.style.display = 'flex';
+  res.style.flexDirection = 'column';
+  setTimeout(() => res.scrollIntoView({ behavior:'smooth', block:'start' }), 50);
+}
+
+function resetForm() {
+  // Clear inputs
+  ['rn-nome','peso','peso-nasc','data-nasc','hora-nasc','vol-custom','ca-dose','na-dose','k-dose','leite-mlkg','leite-ml'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  // Reset toggles
+  setState('asfixia', false);
+  setNaCl('0.9');
+  setSG('G5');
+  setCA(true);
+  setKCL(false);
+  setFreq(8);
+  setTipo('LM');
+  // Clear med/hemo lists
+  meds = []; hemos = [];
+  renderMedList(); renderHemoList();
+  // Hide results
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('perda-peso-display').style.display = 'none';
+  document.getElementById('leite-preview').style.display = 'none';
+  document.getElementById('dv-display').style.display = 'none';
+  // Scroll to top
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Set today as max date for birth
+document.getElementById('data-nasc').max = new Date().toISOString().split('T')[0];
+
+// Enter key: med-vol and hemo-vol add item; other inputs trigger calc
+document.querySelectorAll('input[type="number"], input[type="date"], input[type="text"]').forEach(inp => {
+  inp.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    if (inp.id === 'med-vol' || inp.id === 'med-nome') { addMed(); return; }
+    if (inp.id === 'hemo-vol') { addHemo(); return; }
+    calcular();
+  });
+});
+
+// Auto-recalc live when peso changes (debounced)
+let _recalcTimer = null;
+document.getElementById('peso').addEventListener('input', () => {
+  updatePerdaPeso();
+});
+document.getElementById('peso').addEventListener('input', () => {
+  clearTimeout(_recalcTimer);
+  _recalcTimer = setTimeout(() => {
+    const v = parseFloat(document.getElementById('peso').value);
+    if (v >= 0.1 && v <= 5) calcular();
+  }, 600);
+});
+</script>
+
+<script>
+// ── Service Worker ──
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(r => console.log('SW registered'))
+      .catch(e => console.log('SW error', e));
+  });
+}
+
+// ── PWA Install Prompt ──
+let deferredPrompt = null;
+const banner = document.getElementById('install-banner');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(() => banner.classList.add('show'), 2000);
+});
+
+function doInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(r => {
+    if (r.outcome === 'accepted') showToast('✅ App instalada com sucesso!');
+    deferredPrompt = null;
+    banner.classList.remove('show');
+  });
+}
+
+function dismissBanner() {
+  banner.classList.remove('show');
+  localStorage.setItem('pwa-dismissed', '1');
+}
+
+// Don't show again if dismissed
+if (localStorage.getItem('pwa-dismissed')) {
+  window.removeEventListener('beforeinstallprompt', () => {});
+}
+
+window.addEventListener('appinstalled', () => {
+  showToast('✅ App instalada!');
+  banner.classList.remove('show');
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// iOS Safari: show manual install tip
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isInStandaloneMode = window.matchMedia('(display-mode: standalone)').matches;
+if (isIOS && !isInStandaloneMode && !localStorage.getItem('ios-tip-shown')) {
+  setTimeout(() => {
+    showToast('📱 iOS: toque em ⬆️ Partilhar → "Adicionar ao ecrã principal"');
+    localStorage.setItem('ios-tip-shown', '1');
+  }, 3000);
+}
+</script>
+
+</body>
